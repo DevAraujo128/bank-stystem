@@ -12,8 +12,8 @@ import java.util.List;
 
 public class Banco {
 
-    private List<Cliente> clientes;
-    private List<Conta> contas;
+    private final List<Cliente> clientes;
+    private final List<Conta> contas;
 
     public Banco() {
         this.clientes = new ArrayList<>();
@@ -50,7 +50,7 @@ public class Banco {
 
         if (cliente == null) {
             throw new ClienteInvalidoException(
-                    "Não há cliente cadastro com esse CPF."
+                    "Não há cliente cadastrado com esse CPF."
             );
         }
 
@@ -186,7 +186,7 @@ public class Banco {
     public void realizarRendimento(Long numeroConta) {
         Conta conta = buscarContaObrigatoria(
                 numeroConta,
-                "Conta não encotrada."
+                "Conta não encontrada."
         );
 
         if (!(conta instanceof ContaPoupanca poupanca)) {
