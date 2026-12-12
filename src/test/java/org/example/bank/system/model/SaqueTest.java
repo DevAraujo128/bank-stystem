@@ -1,18 +1,14 @@
-package org.example.bank.system.model.model;
+package org.example.bank.system.model;
 
-import org.example.bank.system.model.Cliente;
-import org.example.bank.system.model.Conta;
-import org.example.bank.system.model.ContaPoupanca;
-import org.example.bank.system.model.Deposito;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class DepositoTest {
+public class SaqueTest {
     @Test
-    void deveImpedirExecucaoDuplicadaDoDeposito() {
+    void deveImpedirExecucaoDuplicadaDoSaque() {
         Cliente cliente = new Cliente(
                 1L,
                 "João Pedro",
@@ -27,32 +23,41 @@ public class DepositoTest {
         );
 
         Deposito deposito = new Deposito(
-                new BigDecimal("100.00"),
+                new BigDecimal("200.00"),
+                conta
+        );
+        deposito.executar();
+
+        Saque saque = new Saque(
+                new BigDecimal("50.00"),
                 conta
         );
 
-        deposito.executar();
+        saque.executar();
 
         assertThrows(
                 IllegalStateException.class,
-                deposito::executar
+                saque::executar
         );
 
         assertEquals(
                 0,
-                new BigDecimal("100.00").compareTo(conta.getSaldo())
+                new BigDecimal("150.00").compareTo(conta.getSaldo())
         );
 
-        assertEquals(1, conta.getTransacoes().size());
-        assertSame(deposito, conta.getTransacoes().get(0));
-        assertTrue(deposito.isExecutada());
+        assertEquals(2, conta.getTransacoes().size());
+        assertSame(saque, conta.getTransacoes().get(1));
+        assertTrue(saque.isExecutada());
     }
 
     @Test
-    void deveImpedirDepositoSemConta() {
+    void deveImpedirSaqueSemConta() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new Deposito(new BigDecimal("100.00"), null)
+                () -> new Saque(
+                        new BigDecimal("100.00"),
+                        null
+                )
         );
     }
 }

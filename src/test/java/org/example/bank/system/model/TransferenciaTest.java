@@ -1,9 +1,8 @@
-package org.example.bank.system.model.model;
+package org.example.bank.system.model;
 
 import org.example.bank.system.exceptions.SaldoInsuficienteException;
 import org.example.bank.system.exceptions.TransferenciaInvalidaException;
 import org.example.bank.system.exceptions.ValorInvalidoException;
-import org.example.bank.system.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
