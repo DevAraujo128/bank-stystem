@@ -18,6 +18,18 @@ public class ClienteController {
         this.banco = banco;
     }
 
+    @GetMapping("/{cpf}")
+    public ResponseEntity<Cliente> buscarPorCpf(@PathVariable String cpf) {
+        Cliente cliente = banco.buscarClientePorCpf(cpf);
+
+        if (cliente == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(cliente);
+
+    }
+
     @GetMapping
     public List<Cliente> listarClientes() {
         return banco.listarClientes();
