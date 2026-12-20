@@ -18,6 +18,7 @@ public class ClienteController {
         this.banco = banco;
     }
 
+    // Buscar por CPF
     @GetMapping("/{cpf}")
     public ResponseEntity<Cliente> buscarPorCpf(@PathVariable String cpf) {
         Cliente cliente = banco.buscarClientePorCpf(cpf);
@@ -30,11 +31,13 @@ public class ClienteController {
 
     }
 
+    // Listar Clientes
     @GetMapping
     public List<Cliente> listarClientes() {
         return banco.listarClientes();
     }
 
+    // Cadastrar um Cliente
     @PostMapping
     public ResponseEntity<Cliente> cadastrarCliente(
             @RequestBody ClienteRequest resquest
